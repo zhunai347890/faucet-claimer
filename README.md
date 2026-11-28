@@ -1,6 +1,6 @@
 # faucet-claimer
 
-**Testnet faucet claiming framework with scheduling and reporting.**
+**Testnet faucet integration framework with rate limiting and audit logs.**
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg) ![Status](https://img.shields.io/badge/Status-active-green.svg)
 
@@ -10,13 +10,13 @@
 
 
 ## Overview
-A small, auditable framework for organizing **testnet faucet** requests. It provides target configuration, scheduling, rate limiting and a JSON report. Actual HTTP adapters are left to the user so that each provider's terms of service can be reviewed explicitly.
+A small, auditable framework for **testnet faucet integration**: target configuration, scheduling, rate limiting and a JSON audit log. HTTP adapters are deliberately left to the user so each provider's terms of service can be reviewed explicitly. This is developer tooling for test environments, not a reward-claiming service.
 
 ## Features
 - Target list in JSON with chain, provider and cooldown fields.
-- Global delay and per-target cooldown to avoid abusive request rates.
+- Global delay and per-target cooldown to stay within provider rate limits.
 - `DRY_RUN` enabled by default: no network requests until you opt in.
-- JSON result log with timestamp, target and status.
+- JSON audit log with timestamp, target and status.
 - CLI with `--dry-run` / `--apply` switch.
 
 ## Quick start
